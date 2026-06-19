@@ -12,7 +12,7 @@ function StatPanel({ label, value, valueClass, sub }) {
 
 export default function Dashboard({ data }) {
   if (!data) return null
-  const { total_invested, total_current, total_pnl, total_pnl_pct, holdings } = data
+  const { total_invested, total_current, total_pnl, total_pnl_pct, holdings, dividend_income } = data
   const isGain = (total_pnl ?? 0) >= 0
   const dayChange = holdings?.reduce((sum, h) => {
     const qty = h.quantity || 0
@@ -39,7 +39,7 @@ export default function Dashboard({ data }) {
       </div>
 
       {/* Stat panels grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-1 mb-1">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-1 mb-1">
         <StatPanel
           label="INVESTED"
           value={formatINR(total_invested)}
@@ -59,6 +59,12 @@ export default function Dashboard({ data }) {
           label="POSITIONS"
           value={holdings?.length ?? 0}
           sub={`${holdings?.filter(h => h.tax?.tax_type === 'LTCG').length ?? 0} LTCG · ${holdings?.filter(h => h.tax?.tax_type === 'STCG').length ?? 0} STCG`}
+        />
+        <StatPanel
+          label="DIVIDEND INCOME"
+          value={formatINR(dividend_income || 0)}
+          valueClass="text-gain"
+          sub="RECORDED CASH FLOW"
         />
       </div>
     </div>

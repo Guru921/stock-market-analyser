@@ -143,6 +143,12 @@ export default function App() {
                           )?.ticker || '—'}
                         </p>
                       </div>
+                      <div className="border border-border p-2 col-span-2">
+                        <p className="text-muted text-[10px] uppercase tracking-widest">TOP SECTOR</p>
+                        <p className="font-mono font-bold text-text">
+                          {data.sector_allocation?.[0] ? `${data.sector_allocation[0].sector} · ${data.sector_allocation[0].pct}%` : 'UNCLASSIFIED'}
+                        </p>
+                      </div>
                     </div>
                   ) : (
                     <p className="text-muted text-xs font-mono">NO DATA YET.</p>
