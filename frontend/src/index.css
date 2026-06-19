@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #000000;
+  color: #FFFFFF;
+  font-family: 'IBM Plex Mono', 'JetBrains Mono', Consolas, monospace;
+  -webkit-font-smoothing: antialiased;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+* { box-sizing: border-box; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb { background: #333333; }
+::-webkit-scrollbar-thumb:hover { background: #444444; }
+
+.gain { color: #00CC44; }
+.loss { color: #FF3333; }
+
+/* Bloomberg panel border utility */
+.bb-panel {
+  border: 1px solid #2A2A2A;
+  background: #0A0A0A;
+}
+
+/* Blinking cursor for terminal feel */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.bb-cursor::after {
+  content: '█';
+  color: #FF6600;
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+  font-size: 0.75em;
+}
+
+

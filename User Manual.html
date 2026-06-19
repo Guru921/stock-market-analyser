@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stock Market Analyser — User Manual</title>
+<style>
+  :root {
+    --bg: #0D0F14;
+    --surface: #161A23;
+    --border: #252A35;
+    --gain: #4CAF50;
+    --loss: #F44336;
+    --muted: #8B93A5;
+    --accent: #3B82F6;
+    --text: #E2E8F0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 0 0 80px;
+  }
+
+  /* ── Header ── */
+  .hero {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 40px 36px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* ── Layout ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 40px; }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 36px 0;
+  }
+  .toc h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 14px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin-bottom: 6px; }
+  .toc a { color: var(--accent); text-decoration: none; font-size: 14px; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* ── Sections ── */
+  section { margin-top: 52px; }
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 24px;
+  }
+  h3 { font-size: 16px; font-weight: 600; margin: 28px 0 10px; color: var(--text); }
+  p { margin-bottom: 14px; color: #CBD5E1; }
+  ul, ol { padding-left: 22px; color: #CBD5E1; }
+  li { margin-bottom: 6px; }
+
+  /* ── Callout boxes ── */
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: rgba(59,130,246,0.07);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 14px;
+    color: #CBD5E1;
+  }
+  .callout.warn { border-color: #F59E0B; background: rgba(245,158,11,0.07); }
+  .callout.tip  { border-color: var(--gain); background: rgba(76,175,80,0.07); }
+  .callout strong { display: block; margin-bottom: 4px; color: var(--text); }
+
+  /* ── Metric cards ── */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .metric-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 6px; }
+  .metric-card .value { font-size: 20px; font-weight: 600; }
+  .metric-card .desc { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  /* ── Step list ── */
+  .steps { list-style: none; padding: 0; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+  .steps li::before {
+    content: counter(step);
+    background: var(--accent);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .steps li .step-body { flex: 1; }
+  .steps li .step-body strong { display: block; margin-bottom: 4px; color: var(--text); }
+  .steps li .step-body span { color: #CBD5E1; font-size: 14px; }
+
+  /* ── Badge ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge.ltcg { background: rgba(76,175,80,0.15); color: #4CAF50; }
+  .badge.stcg { background: rgba(245,158,11,0.15); color: #F59E0B; }
+  .badge.gain { background: rgba(76,175,80,0.15); color: #4CAF50; }
+  .badge.loss { background: rgba(244,67,54,0.15); color: #F44336; }
+
+  /* ── Table ── */
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+  th { background: var(--surface); color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: #CBD5E1; }
+  tr:last-child td { border-bottom: none; }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 64px;
+    border-top: 1px solid var(--border);
+    padding: 24px 40px;
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-tag">📈 Stock Market Analyser · User Manual</p>
+  <h1>How to Read and Use the App</h1>
+  <p>A plain-language guide to understanding every chart, number, and button — and how to use them to make smarter portfolio decisions.</p>
+</div>
+
+<div class="container">
+
+  <nav class="toc">
+    <h3>Contents</h3>
+    <ol>
+      <li><a href="#overview">App Overview</a></li>
+      <li><a href="#dashboard">The Dashboard Cards</a></li>
+      <li><a href="#allocation-chart">The Allocation Chart (Donut)</a></li>
+      <li><a href="#holdings-table">The Holdings Table</a></li>
+      <li><a href="#tax-badges">LTCG &amp; STCG Tax Badges</a></li>
+      <li><a href="#price-refresh">Refreshing Prices</a></li>
+      <li><a href="#analyse">How to Analyse Your Portfolio</a></li>
+      <li><a href="#workflow">Suggested Weekly Workflow</a></li>
+      <li><a href="#glossary">Glossary</a></li>
+    </ol>
+  </nav>
+
+
+  <!-- ─── 1. Overview ─── -->
+  <section id="overview">
+    <h2>1. App Overview</h2>
+    <p>Stock Market Analyser is a <strong>local-first</strong> portfolio tracker. Everything — your stocks, buy prices, and transaction history — is saved on your computer only. No login, no cloud sync, no broker connection required.</p>
+
+    <div class="callout">
+      <strong>One important rule to know up front</strong>
+      Prices are <em>never</em> fetched automatically. You must click <strong>Refresh Prices</strong> whenever you want current market data. This keeps you in control and avoids stale background syncs.
+    </div>
+
+    <p>The app has four main areas you'll use every session:</p>
+    <ul>
+      <li><strong>Dashboard cards</strong> — instant portfolio health snapshot</li>
+      <li><strong>Allocation chart</strong> — how your money is spread across stocks</li>
+      <li><strong>Holdings table</strong> — every stock with its P&amp;L, tax type, and day change</li>
+      <li><strong>Quick Stats panel</strong> — LTCG count, biggest gainer, biggest loser</li>
+    </ul>
+  </section>
+
+
+  <!-- ─── 2. Dashboard Cards ─── -->
+  <section id="dashboard">
+    <h2>2. The Dashboard Cards</h2>
+    <p>These four cards sit at the very top of the screen. They give you an instant health check of your entire portfolio before you look at individual stocks.</p>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="label">Current Value</div>
+        <div class="value">₹9,45,200</div>
+        <div class="desc">What your portfolio is worth RIGHT NOW at the last refreshed price</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Invested</div>
+        <div class="value">₹8,00,000</div>
+        <div class="desc">Total cash you have put in — quantity × your average buy price</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Unrealised P&amp;L</div>
+        <div class="value" style="color:#4CAF50">+₹1,45,200</div>
+        <div class="desc">Profit or loss IF you sold everything today. Not actual profit — you haven't sold yet.</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">P&amp;L %</div>
+        <div class="value" style="color:#4CAF50">+18.15%</div>
+        <div class="desc">Your total return percentage on the money invested</div>
+      </div>
+    </div>
+
+    <h3>What to look for</h3>
+    <ul>
+      <li><strong>Current Value &gt; Invested</strong> → you are in profit overall (green numbers)</li>
+      <li><strong>Current Value &lt; Invested</strong> → you are in loss overall (red numbers)</li>
+      <li>The P&amp;L % tells you how efficient your capital has been. 18% return means every ₹100 invested is now worth ₹118.</li>
+    </ul>
+
+    <div class="callout warn">
+      <strong>Unrealised ≠ Actual Profit</strong>
+      These numbers reflect what your portfolio is worth on paper. You only lock in a profit or loss when you sell. Until then, the number will change every day with the market.
+    </div>
+  </section>
+
+
+  <!-- ─── 3. Allocation Chart ─── -->
+  <section id="allocation-chart">
+    <h2>3. The Allocation Chart (Donut)</h2>
+    <p>The donut chart on the left side shows <strong>how your total current value is split across your stocks</strong>. Each coloured slice = one stock. The size of the slice = how much of your portfolio is in that stock.</p>
+
+    <h3>How to read it</h3>
+    <ul>
+      <li><strong>Big slice</strong> = you have a large concentration in that stock. More risk, but also more reward if it performs well.</li>
+      <li><strong>Many small slices</strong> = you are diversified. No single stock can hurt your portfolio too badly.</li>
+      <li>Hover over any slice to see the exact rupee value and percentage for that stock.</li>
+      <li>The legend below the chart shows which colour = which stock.</li>
+    </ul>
+
+    <h3>Using the chart to analyse risk</h3>
+    <table>
+      <tr>
+        <th>Concentration</th>
+        <th>What it means</th>
+        <th>Action to consider</th>
+      </tr>
+      <tr>
+        <td>One stock &gt; 40% of portfolio</td>
+        <td>High concentration risk — that one stock can move your whole portfolio</td>
+        <td>Consider trimming or not buying more</td>
+      </tr>
+      <tr>
+        <td>Any single stock 10–30%</td>
+        <td>Normal conviction bet</td>
+        <td>Monitor closely, add only on dips</td>
+      </tr>
+      <tr>
+        <td>No stock &gt; 10%</td>
+        <td>Well diversified — lower risk, steadier returns</td>
+        <td>May underperform a concentrated portfolio in bull runs</td>
+      </tr>
+      <tr>
+        <td>5+ slices roughly equal</td>
+        <td>Core portfolio structure — good for most investors</td>
+        <td>Rebalance yearly if any slice drifts significantly</td>
+      </tr>
+    </table>
+
+    <div class="callout tip">
+      <strong>Pro tip — Rebalancing</strong>
+      If a stock has grown so much that its slice is now much bigger than intended, that is a sign it may be time to book partial profits and rebalance. For example: you bought RELIANCE at 5% target weight, but after a 3× run it is now 25% of your portfolio. Your risk exposure has increased even though you didn't buy more.
+    </div>
+  </section>
+
+
+  <!-- ─── 4. Holdings Table ─── -->
+  <section id="holdings-table">
+    <h2>4. The Holdings Table</h2>
+    <p>This table is the core of the app. Every row is one stock you hold. Click any column header to sort. Here is what each column means:</p>
+
+    <table>
+      <tr>
+        <th>Column</th>
+        <th>What it shows</th>
+        <th>How to use it</th>
+      </tr>
+      <tr>
+        <td><strong>Stock</strong></td>
+        <td>Ticker symbol and exchange (NSE/BSE) and broker</td>
+        <td>Identity — confirms which stock this row is for</td>
+      </tr>
+      <tr>
+        <td><strong>Qty</strong></td>
+        <td>Number of shares you currently hold (BUY minus SELL)</td>
+        <td>Verify your position size is correct</td>
+      </tr>
+      <tr>
+        <td><strong>Avg Cost</strong></td>
+        <td>Your average buy price, taking all purchases into account</td>
+        <td>Compare with CMP — if CMP &gt; Avg Cost, you are in profit</td>
+      </tr>
+      <tr>
+        <td><strong>CMP</strong></td>
+        <td>Current Market Price — last fetched from Yahoo Finance</td>
+        <td>Only updates when you click Refresh Prices</td>
+      </tr>
+      <tr>
+        <td><strong>Invested</strong></td>
+        <td>Qty × Avg Cost = cash deployed in this stock</td>
+        <td>Understand how much capital each position is consuming</td>
+      </tr>
+      <tr>
+        <td><strong>Value</strong></td>
+        <td>Qty × CMP = what this position is worth today</td>
+        <td>Compare with Invested column for position-level P&amp;L</td>
+      </tr>
+      <tr>
+        <td><strong>P&amp;L</strong></td>
+        <td>Value − Invested in rupees. Green = profit, Red = loss</td>
+        <td>Sort by this column to find your biggest winners and losers</td>
+      </tr>
+      <tr>
+        <td><strong>P&amp;L %</strong></td>
+        <td>Return percentage on this specific stock</td>
+        <td>Tells you which stock is working hardest for your money</td>
+      </tr>
+      <tr>
+        <td><strong>Day %</strong></td>
+        <td>Today's price change vs yesterday's close</td>
+        <td>Spot which stocks are moving significantly today</td>
+      </tr>
+      <tr>
+        <td><strong>Tax Type</strong></td>
+        <td>LTCG or STCG badge based on how long you've held</td>
+        <td>See section 5 for full explanation</td>
+      </tr>
+    </table>
+
+    <h3>Sorting strategies</h3>
+    <ul>
+      <li><strong>Sort by P&amp;L % (desc)</strong> → See your top performers. These are your winning trades.</li>
+      <li><strong>Sort by P&amp;L % (asc)</strong> → See your worst performers. Decide: hold, average down, or cut losses?</li>
+      <li><strong>Sort by Invested (desc)</strong> → See where most of your capital is deployed.</li>
+      <li><strong>Sort by Day % (asc)</strong> → See what is falling hardest today — potential opportunity or warning signal.</li>
+    </ul>
+  </section>
+
+
+  <!-- ─── 5. Tax Badges ─── -->
+  <section id="tax-badges">
+    <h2>5. LTCG &amp; STCG Tax Badges</h2>
+    <p>Every holding shows a tax badge. This tells you what tax category applies if you sell that stock <em>today</em>.</p>
+
+    <div style="display:flex; gap:16px; margin:20px 0; flex-wrap:wrap;">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 24px;flex:1;min-width:200px;">
+        <span class="badge ltcg">LTCG</span>
+        <h3 style="margin-top:12px;margin-bottom:6px;">Long Term Capital Gain</h3>
+        <p style="font-size:13px;color:var(--muted);">You have held this stock for <strong style="color:var(--text)">12 months or more</strong></p>
+        <ul style="font-size:13px;margin-top:8px;">
+          <li>Tax rate: <strong style="color:var(--text)">12.5%</strong></li>
+          <li>Exemption: First <strong style="color:var(--text)">₹1,25,000</strong> of LTCG per financial year is tax-free</li>
+          <li>This is the <em>better</em> tax treatment</li>
+        </ul>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 24px;flex:1;min-width:200px;">
+        <span class="badge stcg">STCG</span>
+        <h3 style="margin-top:12px;margin-bottom:6px;">Short Term Capital Gain</h3>
+        <p style="font-size:13px;color:var(--muted);">You have held this stock for <strong style="color:var(--text)">less than 12 months</strong></p>
+        <ul style="font-size:13px;margin-top:8px;">
+          <li>Tax rate: <strong style="color:var(--text)">20%</strong> flat</li>
+          <li>No exemption — full gain is taxed</li>
+          <li>This is the <em>costlier</em> tax treatment</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Example — Why the badge matters</h3>
+    <p>You bought RELIANCE at ₹2,000. It is now ₹2,600. Your unrealised gain is ₹600 per share (30% return). You hold 100 shares = ₹60,000 gain.</p>
+    <table>
+      <tr>
+        <th>If you sell…</th>
+        <th>Tax rate</th>
+        <th>Tax payable</th>
+        <th>You keep</th>
+      </tr>
+      <tr>
+        <td>Before 12 months (<span class="badge stcg">STCG</span>)</td>
+        <td>20%</td>
+        <td>₹12,000</td>
+        <td>₹48,000</td>
+      </tr>
+      <tr>
+        <td>After 12 months (<span class="badge ltcg">LTCG</span>)</td>
+        <td>12.5% (after ₹1.25L exemption)</td>
+        <td>₹0 if within exemption</td>
+        <td>₹60,000</td>
+      </tr>
+    </table>
+
+    <div class="callout">
+      <strong>Strategy: Tax-loss harvesting</strong>
+      If you have a stock that is in loss and is STCG, selling it lets you book a short-term loss which offsets your STCG gains from other stocks — reducing your overall tax bill. Review your red STCG positions before the end of a financial year (March 31).
+    </div>
+
+    <div class="callout warn">
+      <strong>Disclaimer</strong>
+      Tax estimates in this app are indicative only and based on your first BUY date per ticker. They do not account for grandfathering (pre-Jan 2018 holdings), STT credit, or complex multi-lot scenarios. Always consult a CA before filing.
+    </div>
+  </section>
+
+
+  <!-- ─── 6. Price Refresh ─── -->
+  <section id="price-refresh">
+    <h2>6. Refreshing Prices</h2>
+    <p>The <strong>Refresh Prices</strong> button in the top-right fetches live prices from Yahoo Finance for every stock you hold. Prices come from the NSE feed (or BSE for BSE-listed stocks).</p>
+
+    <ul>
+      <li>Markets are open Monday–Friday, 9:15 AM – 3:30 PM IST</li>
+      <li>During market hours: you get the live traded price</li>
+      <li>After market hours / weekends: you get the last closing price</li>
+      <li>Price data is cached — the "Updated at HH:MM" timestamp tells you when prices were last fetched</li>
+    </ul>
+
+    <div class="callout">
+      <strong>When should you refresh?</strong>
+      At market open (9:20 AM) to see your morning P&amp;L, at market close (3:35 PM) to lock in the day's final numbers, and whenever you are considering a buy or sell decision.
+    </div>
+  </section>
+
+
+  <!-- ─── 7. How to Analyse ─── -->
+  <section id="analyse">
+    <h2>7. How to Analyse Your Portfolio</h2>
+    <p>The app gives you raw data. Here is how to turn that data into decisions.</p>
+
+    <h3>7.1 — Check overall health first</h3>
+    <p>Look at the four dashboard cards. Answer two questions:</p>
+    <ol>
+      <li>Is my total portfolio in profit or loss?</li>
+      <li>Is my return (P&amp;L %) better or worse than a Nifty 50 index fund (typically 12–15% per year)? If your portfolio is returning less than the index, you are taking stock-picking risk without the reward.</li>
+    </ol>
+
+    <h3>7.2 — Find your winners and losers</h3>
+    <ul>
+      <li>Sort the Holdings Table by <strong>P&amp;L %</strong> descending. The top rows are your best performers.</li>
+      <li>Sort ascending. The bottom rows are your worst performers.</li>
+      <li>For losers: ask yourself — "Is the reason I bought this stock still valid?" If yes, hold or add. If no, cut the loss.</li>
+      <li>For winners: ask — "Is this stock still at fair value, or has it become expensive?" Check the allocation chart — if it now makes up a disproportionate slice, consider booking partial profits.</li>
+    </ul>
+
+    <h3>7.3 — Check concentration risk</h3>
+    <p>Look at the allocation donut. If any single stock is more than 25–30% of your portfolio, you have a concentration. This is fine if it is intentional (a high-conviction bet), but dangerous if it happened passively because the stock ran up.</p>
+
+    <h3>7.4 — Use the Day % column</h3>
+    <p>The Day % column tells you how each stock moved today vs yesterday. Use it to:</p>
+    <ul>
+      <li>Spot stocks falling 3–5%+ without obvious news — could be an opportunity to add if your conviction is high</li>
+      <li>Spot stocks rising 5%+ — check if there's a news catalyst or just noise</li>
+      <li>See if your portfolio is moving with or against the broader market</li>
+    </ul>
+
+    <h3>7.5 — Think about tax before selling</h3>
+    <p>Before you sell anything, check its tax badge:</p>
+    <ul>
+      <li>If it is <span class="badge stcg">STCG</span> and you can wait a few more weeks/months to cross 12 months, you could save 7.5% in tax (the difference between 20% STCG and 12.5% LTCG)</li>
+      <li>If you have multiple positions and want to sell one, prefer selling the LTCG one first — it has lower tax impact</li>
+      <li>Use the Quick Stats panel to see how many of your holdings are LTCG — more LTCG = more tax-efficient portfolio</li>
+    </ul>
+
+    <h3>7.6 — Compare positions fairly using P&amp;L %</h3>
+    <p>Do not compare stocks by rupee P&amp;L — it is misleading. A stock with ₹50,000 profit on ₹5,00,000 invested (10% return) is performing worse than a stock with ₹8,000 profit on ₹40,000 invested (20% return). Always sort by <strong>P&amp;L %</strong> to see which stocks are actually working.</p>
+  </section>
+
+
+  <!-- ─── 8. Weekly Workflow ─── -->
+  <section id="workflow">
+    <h2>8. Suggested Weekly Workflow</h2>
+
+    <ul class="steps">
+      <li>
+        <div class="step-body">
+          <strong>Monday morning (5 minutes)</strong>
+          <span>Open the app → click Refresh Prices → glance at the 4 dashboard cards. Has anything changed significantly over the weekend (FII/DII data, global cues)?</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-body">
+          <strong>Sort by Day % on big market move days</strong>
+          <span>On days when Nifty moves 1.5%+, sort the holdings table by Day % to see which of your stocks are moving with or against the market. Stocks falling less than the index on a red day are showing relative strength — a positive sign.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-body">
+          <strong>Monthly: Review allocation chart</strong>
+          <span>Open the donut chart. Has any slice grown too large? Has any stock shrunk so much its slice is negligible? Decide whether to rebalance, add, or exit.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-body">
+          <strong>Quarterly: Winners and losers review</strong>
+          <span>Sort by P&amp;L % ascending. For every stock in the red, write one sentence about why you still hold it. If you can't write that sentence, consider exiting.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-body">
+          <strong>Before March 31 (tax planning)</strong>
+          <span>Sort by tax badge. Look at STCG losers — selling them before year-end lets you offset gains and reduce tax. Look at LTCG winners — if they're close to the ₹1.25L exemption limit, consider whether to book profits this year or next.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-body">
+          <strong>After every buy or sell: Add a transaction</strong>
+          <span>Click + Add Stock → fill in the exact price, date, and broker. Keep your data accurate. The app recalculates your average buy price automatically.</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+
+  <!-- ─── 9. Glossary ─── -->
+  <section id="glossary">
+    <h2>9. Glossary</h2>
+    <table>
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td><strong>CMP</strong></td><td>Current Market Price — the last traded price of a stock</td></tr>
+      <tr><td><strong>Avg Cost</strong></td><td>Your average purchase price across all your BUY transactions for that stock</td></tr>
+      <tr><td><strong>Unrealised P&amp;L</strong></td><td>Paper profit or loss — only becomes real when you sell</td></tr>
+      <tr><td><strong>Realised P&amp;L</strong></td><td>Actual profit or loss locked in after selling</td></tr>
+      <tr><td><strong>LTCG</strong></td><td>Long Term Capital Gain — held ≥ 12 months, taxed at 12.5% above ₹1.25L/year</td></tr>
+      <tr><td><strong>STCG</strong></td><td>Short Term Capital Gain — held &lt; 12 months, taxed at 20% flat</td></tr>
+      <tr><td><strong>Allocation</strong></td><td>What percentage of your total portfolio is in each stock</td></tr>
+      <tr><td><strong>Diversification</strong></td><td>Spreading money across multiple stocks to reduce risk</td></tr>
+      <tr><td><strong>Concentration</strong></td><td>Having a large portion of money in one stock — higher risk and reward</td></tr>
+      <tr><td><strong>Day %</strong></td><td>How much a stock's price changed today vs yesterday's closing price</td></tr>
+      <tr><td><strong>P&amp;L %</strong></td><td>Return on investment as a percentage: ((Current Value − Invested) ÷ Invested) × 100</td></tr>
+      <tr><td><strong>NSE</strong></td><td>National Stock Exchange — uses ticker format like RELIANCE, TCS</td></tr>
+      <tr><td><strong>BSE</strong></td><td>Bombay Stock Exchange — uses numeric codes like 500325 for Reliance</td></tr>
+      <tr><td><strong>Rebalancing</strong></td><td>Buying or selling to restore your intended allocation percentages</td></tr>
+      <tr><td><strong>Tax-loss harvesting</strong></td><td>Selling a losing position to book a loss that offsets taxable gains</td></tr>
+    </table>
+  </section>
+
+</div>
+
+<footer>
+  Stock Market Analyser v1.0 · Local-first · No cloud · No login ·
+  Tax information is indicative only — not financial or tax advice. Consult a SEBI-registered advisor and CA for investment and tax decisions.
+</footer>
+
+</body>
+</html>
