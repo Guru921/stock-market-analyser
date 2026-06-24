@@ -4,6 +4,8 @@ Local-first Indian stock portfolio tracker. No cloud. No login. No broker accoun
 
 **One-time download. Your data never leaves your machine.**
 
+Licensed under the MIT License for public/open-source use.
+
 ---
 
 ## Features (v1.1)
@@ -18,6 +20,15 @@ Local-first Indian stock portfolio tracker. No cloud. No login. No broker accoun
 - Allocation pie chart
 - Ticker autocomplete (100+ NSE/BSE symbols)
 - Fully offline — works without internet (except price refresh)
+
+---
+
+## Public Release Notes
+
+- This repository does **not** include your local portfolio database, broker CSV files, virtual environments, or build output.
+- `portfolio.db`, `csv/*.csv`, `.env`, `node_modules`, Python virtual environments, and generated frontend builds are ignored by git.
+- Current market-data support is focused on Indian NSE/BSE tickers through Yahoo Finance-style symbols. Global markets are a roadmap item, not a completed feature yet.
+- This is a self-hosted analysis tool, not financial advice.
 
 ---
 
